@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run the Playwright CLI in the version that matches the playwright-ruby-client gem.
+# Example: bin/playwright install chromium
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+version=$(bundle exec ruby -rplaywright -e 'print Playwright::COMPATIBLE_PLAYWRIGHT_VERSION')
+exec npx --yes "playwright@${version}" "$@"

@@ -5,24 +5,33 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
 
   Capybara.default_max_wait_time = 5
 
-  driven_by :selenium,
-            using: :headless_chrome,
-            screen_size: [1400, 1400] do |driver_option|
-    driver_option.add_argument('--disable-ipc-flooding-protection')
+  driven_by :playwright,
+            screen_size: [1400, 1400],
+            options: {
+              browser_type: :chromium,
+              playwright_cli_executable_path: 'bin/playwright',
+              args: ['--disable-ipc-flooding-protection'],
+            }
 
-    # Chrome 120 compatibility
-    driver_option.add_argument '--headless=new'
+  # Collect browser console errors/warnings and uncaught exceptions
+  setup do
+    @browser_messages = []
+
+    page.driver.with_playwright_page do |playwright_page|
+      playwright_page.on(
+        'console',
+        ->(message) do
+          if %w[error warning].include?(message.type)
+            @browser_messages << "[#{message.type}] #{message.text}"
+          end
+        end,
+      )
+      playwright_page.on(
+        'pageerror',
+        ->(error) { @browser_messages << "[pageerror] #{error.message}" },
+      )
+    end
   end
 
-  teardown do
-    messages =
-      page
-        .driver
-        .browser
-        .logs
-        .get(:browser)
-        .map { |log| "[#{log.level}] #{log.message}" }
-
-    assert_empty(messages)
-  end
+  teardown { assert_empty(@browser_messages) }
 end

@@ -48,6 +48,9 @@ jobs:
       - name: Compile assets
         run: bin/rails assets:precompile
 
+      - name: Install Playwright browser
+        run: bin/playwright install --with-deps chromium
+
       - name: Run Tests
         run: |
           bundle exec rake db:prepare

@@ -43,6 +43,12 @@ You're ready to go! Visit PingCRM in your browser (http://localhost:3000), and l
 
 ## Running tests
 
+The system tests use Playwright with Chromium. Before you run them the first time, install the browser:
+
+```
+bin/playwright install chromium
+```
+
 To run the PingCRM tests, run:
 
 ```
@@ -54,6 +60,7 @@ rails test:system
 - Ruby 4.0
 - Ruby on Rails 8.1
 - PostgreSQL
+- Node.js (for Playwright in the system tests)
 
 ## Credits
 

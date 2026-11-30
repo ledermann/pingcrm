@@ -74,8 +74,8 @@ group :test do
   # Capybara aims to simplify the process of integration testing Rack applications, such as Rails, Sinatra or Merb (https://github.com/teamcapybara/capybara)
   gem 'capybara'
 
-  # Selenium is a browser automation tool for automated testing of webapps and more (https://selenium.dev)
-  gem 'selenium-webdriver'
+  # Playwright driver for Capybara (https://github.com/YusukeIwaki/capybara-playwright-driver)
+  gem 'capybara-playwright-driver'
 end
 
 # Timezone Data for TZInfo (https://tzinfo.github.io)

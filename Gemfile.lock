@@ -137,9 +137,7 @@ GEM
       activesupport (>= 6.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    image_processing (1.14.0)
-      mini_magick (>= 4.9.5, < 6)
-      ruby-vips (>= 2.0.17, < 3)
+    image_processing (2.2.2)
     inertia_rails (3.24.0)
       railties (>= 6)
     io-console (0.9.5)
@@ -179,8 +177,6 @@ GEM
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
     mime-types-data (3.2026.1202)
-    mini_magick (5.4.0)
-      logger
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
     minitest (6.1.0)
@@ -388,7 +384,7 @@ DEPENDENCIES
   devise
   factory_bot_rails
   faker
-  image_processing (~> 1.2)
+  image_processing (~> 2.0)
   inertia_rails (>= 1.2.2)
   jbuilder
   js-routes
@@ -403,6 +399,7 @@ DEPENDENCIES
   rubocop-factory_bot
   rubocop-performance
   rubocop-rails
+  ruby-vips (~> 2.3)
   tzinfo-data
   vite_rails
   web-console

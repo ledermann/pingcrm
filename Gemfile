@@ -24,7 +24,10 @@ gem 'vite_rails'
 gem 'jbuilder'
 
 # High-level wrapper for processing images for the web with ImageMagick or libvips. (https://github.com/janko/image_processing)
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.0'
+
+# Ruby extension for the libvips image processing library. (https://github.com/libvips/ruby-vips)
+gem 'ruby-vips', '~> 2.3', require: false
 
 # Boot large ruby/rails apps faster (https://github.com/Shopify/bootsnap)
 gem 'bootsnap', require: false

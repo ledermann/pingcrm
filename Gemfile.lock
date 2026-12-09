@@ -117,7 +117,7 @@ GEM
       railties (>= 7.0)
       responders
       warden (~> 1.2.3)
-    drb (2.2.3)
+    drb (2.3.0)
     dry-cli (1.4.1)
     erb (6.0.7)
     erubi (1.13.1)

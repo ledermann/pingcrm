@@ -184,7 +184,7 @@ GEM
       prism (>= 1.5, < 3)
     msgpack (1.8.7)
     mutex_m (0.3.0)
-    net-imap (0.6.8)
+    net-imap (0.6.9)
       date
       net-protocol
     net-pop (0.1.2)

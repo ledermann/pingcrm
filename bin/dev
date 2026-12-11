@@ -1,1 +1,14 @@
+#!/usr/bin/env bash
+
+# Rails listens on 3000 + DEV_PORT_OFFSET, Vite on 4000 + DEV_PORT_OFFSET.
+# Set a different offset for each app in .env.development.local to run
+# several apps at the same time.
+if [ -z "${DEV_PORT_OFFSET:-}" ] && [ -f .env.development.local ]; then
+  DEV_PORT_OFFSET=$(sed -nE "s/^(export +)?DEV_PORT_OFFSET=[\"']?([0-9]+).*/\2/p" .env.development.local | tail -n 1)
+fi
+export DEV_PORT_OFFSET="${DEV_PORT_OFFSET:-0}"
+
+# Vite Ruby reads its port from VITE_RUBY_PORT, in Rails and in Vite.
+export VITE_RUBY_PORT=$((4000 + DEV_PORT_OFFSET))
+
 foreman start -f Procfile.dev

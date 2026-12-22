@@ -2,6 +2,8 @@
   "name": "pingcrm",
   "private": true,
   "scripts": {
+    "format": "bun fmt . '!**/*.vue' && bun lint --fix && bin/rubocop -x",
+    "format:check": "bun fmt --check . '!**/*.vue'",
     "lint": "bun lint"
   },
   "dependencies": {

@@ -4,6 +4,7 @@ CI.run do
   step 'Setup', 'bin/setup --skip-server'
 
   step 'Style: Ruby', 'bin/rubocop'
+  step 'Style: JavaScript formatting', 'bun run format:check'
   step 'Style: JavaScript lint', 'bun run lint --max-warnings 0'
 
   step 'Security: npm audit', 'bun audit'

@@ -1,3 +1,4 @@
 /app/javascript/routes.js
 db/schema.rb
 public/*
+vendor/

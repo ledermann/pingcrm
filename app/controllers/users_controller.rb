@@ -5,6 +5,7 @@ class UsersController < ApplicationController
   def index
     @users =
       @users
+        .with_attached_photo
         .search(params[:search])
         .trash_filter(params[:trashed])
         .role_filter(params[:role])

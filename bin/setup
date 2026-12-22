@@ -15,7 +15,6 @@ FileUtils.chdir APP_ROOT do
   puts '== Installing dependencies =='
   system('bundle check') || system!('bundle install')
   system! 'gem install foreman'
-  system! 'gem install syntax_tree'
 
   # Install JavaScript dependencies
   system! 'bun install'

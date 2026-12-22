@@ -69,8 +69,8 @@ class User < ApplicationRecord
   def photo_is_web_image
     return unless photo.attached?
     if photo.content_type.in?(
-         Rails.application.config.active_storage.web_image_content_types,
-       )
+      Rails.application.config.active_storage.web_image_content_types,
+    )
       return
     end
 

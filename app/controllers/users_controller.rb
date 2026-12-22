@@ -5,11 +5,11 @@ class UsersController < ApplicationController
   def index
     @users =
       @users
-        .with_attached_photo
-        .search(params[:search])
-        .trash_filter(params[:trashed])
-        .role_filter(params[:role])
-        .order_by_name
+      .with_attached_photo
+      .search(params[:search])
+      .trash_filter(params[:trashed])
+      .role_filter(params[:role])
+      .order_by_name
 
     render inertia: 'Users/Index',
            props: {

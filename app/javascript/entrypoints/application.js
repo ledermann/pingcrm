@@ -1,3 +1,5 @@
+// @ts-check
+
 // This file is automatically compiled by Vite, along with any other files
 // present in this directory. You're encouraged to place your actual application logic in
 // a relevant structure within app/javascript and only use these pack files to reference
@@ -9,12 +11,17 @@ import { createApp, h } from 'vue';
 
 import { router, createInertiaApp } from '@inertiajs/vue3';
 import { init, track } from '@plausible-analytics/tracker';
-const plausibleUrl = document.querySelector(
-  'meta[name="plausible-url"]',
-).content;
+
+/** @param {string} name */
+const metaContent = (name) =>
+  /** @type {HTMLMetaElement} */ (
+    document.querySelector(`meta[name="${name}"]`)
+  ).content;
+
+const plausibleUrl = metaContent('plausible-url');
 if (plausibleUrl) {
   init({
-    domain: document.querySelector('meta[name="app-host"]').content,
+    domain: metaContent('app-host'),
     endpoint: `${plausibleUrl}/api/event`,
     autoCapturePageviews: false,
     outboundLinks: true,
@@ -27,6 +34,7 @@ if (plausibleUrl) {
 
 import * as Routes from '@/routes.js';
 
+/** @type {Record<string, { default: import('vue').DefineComponent }>} */
 const pages = import.meta.glob('../Pages/**/*.vue', { eager: true });
 
 createInertiaApp({

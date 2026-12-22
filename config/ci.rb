@@ -6,6 +6,7 @@ CI.run do
   step 'Style: Ruby', 'bin/rubocop'
   step 'Style: JavaScript formatting', 'bun run format:check'
   step 'Style: JavaScript lint', 'bun run lint --max-warnings 0'
+  step 'Types: JavaScript', 'bun run check'
 
   step 'Security: npm audit', 'bun audit'
   step 'Security: Bundler audit', 'bin/bundler-audit'

@@ -48,6 +48,9 @@ jobs:
       - name: Lint JavaScript
         run: bun run lint --max-warnings 0
 
+      - name: Check types
+        run: bun run check
+
       - name: Compile assets
         run: bin/rails assets:precompile
 

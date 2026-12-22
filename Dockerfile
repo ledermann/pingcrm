@@ -6,7 +6,7 @@ ARG SKIP_BOOTSNAP_PRECOMPILE=true
 FROM ghcr.io/ledermann/rails-base-builder:4.0.10-alpine AS builder
 
 # Remove some files not needed in resulting image
-RUN rm .browserslistrc package.json vite.config.mts
+RUN rm .browserslistrc package.json tsconfig.json vite.config.mts
 
 FROM ghcr.io/ledermann/rails-base-final:4.0.10-alpine
 LABEL maintainer="georg@ledermann.dev"

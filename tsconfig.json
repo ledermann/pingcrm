@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "types": ["vite/client", "node"],
+    "allowJs": true,
+    "strict": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./app/javascript/*"]
+    }
+  },
+  "include": [
+    "app/javascript/entrypoints/**/*",
+    "vite.config.mts",
+    "eslint.config.mjs"
+  ]
+}

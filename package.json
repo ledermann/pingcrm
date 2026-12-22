@@ -4,7 +4,8 @@
   "scripts": {
     "format": "bun fmt . '!**/*.vue' && bun lint --fix && bin/rubocop -x",
     "format:check": "bun fmt --check . '!**/*.vue'",
-    "lint": "bun lint"
+    "lint": "bun lint",
+    "check": "bun check"
   },
   "dependencies": {
     "@inertiajs/vue3": "^3.12.0",

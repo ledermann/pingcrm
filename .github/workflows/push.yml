@@ -42,8 +42,8 @@ jobs:
       - name: Install JavaScript packages
         run: bun install --frozen-lockfile
 
-      - name: Lint with ESLint
-        run: bun run lint
+      - name: Lint JavaScript
+        run: bun run lint --max-warnings 0
 
       - name: Compile assets
         run: bin/rails assets:precompile

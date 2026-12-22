@@ -4,8 +4,7 @@
 .gitignore
 .dockerignore
 .github
-.eslintignore
-.eslintrc.js
+eslint.config.mjs
 .foreman
 .rubocop.yml
 Dockerfile

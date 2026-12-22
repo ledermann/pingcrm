@@ -38,7 +38,5 @@
 /public/vite-dev
 /public/vite-test
 
-.eslintcache
-
 # Local environment, read by bin/dev
 .env*.local

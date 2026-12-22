@@ -2,7 +2,7 @@
   "name": "pingcrm",
   "private": true,
   "scripts": {
-    "lint": "eslint --cache ."
+    "lint": "bun lint"
   },
   "dependencies": {
     "@inertiajs/vue3": "^3.12.0",

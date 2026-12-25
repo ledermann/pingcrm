@@ -23,7 +23,7 @@
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
-    "eslint-plugin-vue": "^10.13.0",
+    "eslint-plugin-vue": "^10.14.0",
     "globals": "^17.15.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.4",

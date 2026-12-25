@@ -24,7 +24,7 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.5",
     "vite-plugin-full-reload": "^1.2.0",

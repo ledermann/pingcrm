@@ -4,5 +4,5 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-version=$(bundle exec ruby -rplaywright -e 'print Playwright::COMPATIBLE_PLAYWRIGHT_VERSION')
+version=$(bundle exec ruby -e 'require "playwright"; print Playwright::COMPATIBLE_PLAYWRIGHT_VERSION')
 exec npx --yes "playwright@${version}" "$@"

@@ -206,7 +206,7 @@ GEM
     nokogiri (1.20.0-x86_64-linux-musl)
       racc (~> 1.4)
     orm_adapter (0.5.0)
-    pagy (43.8.15)
+    pagy (43.9.0)
       json
       uri
       yaml

@@ -3,6 +3,7 @@ class Contact < ApplicationRecord
   belongs_to :organization, optional: true
 
   validates :first_name, :last_name, presence: true
+  validate :organization_must_belong_to_account, if: :organization_id
 
   include SoftDelete
 
@@ -25,5 +26,14 @@ class Contact < ApplicationRecord
 
   def name
     "#{last_name}, #{first_name}"
+  end
+
+  private
+
+  # Prevent linking a contact to an organization of another account
+  def organization_must_belong_to_account
+    return if account&.organizations&.exists?(organization_id)
+
+    errors.add(:organization_id, 'is invalid')
   end
 end

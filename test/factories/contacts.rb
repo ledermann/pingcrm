@@ -2,7 +2,8 @@ require 'faker'
 
 FactoryBot.define do
   factory :contact do
-    organization
+    account
+    organization { association(:organization, account:) }
     last_name { Faker::Name.last_name }
     first_name { Faker::Name.first_name }
     email { Faker::Internet.unique.email }

@@ -219,7 +219,7 @@ GEM
     pg (1.7.1-arm64-darwin)
     pg (1.7.1-x86_64-linux)
     pg (1.7.1-x86_64-linux-musl)
-    playwright-ruby-client (1.65.2)
+    playwright-ruby-client (1.66.0)
       base64
       concurrent-ruby (>= 1.1.6)
       mime-types (>= 3.0)
